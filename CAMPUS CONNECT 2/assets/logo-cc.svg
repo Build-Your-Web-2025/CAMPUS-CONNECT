@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CC logo — neon cyan/purple gradient, optimized SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="gA" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#00f3ff" />
+      <stop offset="100%" stop-color="#9d00ff" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" rx="30" fill="#05060a" />
+
+  <!-- subtle border + inner glass -->
+  <rect x="6" y="6" width="188" height="188" rx="24" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+
+  <!-- Outer accent ring -->
+  <rect x="12" y="12" width="176" height="176" rx="20" fill="url(#gA)" opacity="0.06" />
+
+  <!-- CC mark -->
+  <g transform="translate(32,40) scale(1.1)" filter="url(#glow)">
+    <path d="M33 31a22 22 0 1 0 0 44 22 22 0 1 0 0-44z" fill="url(#gA)" />
+    <path d="M97 31a22 22 0 1 0 0 44 22 22 0 1 0 0-44z" fill="url(#gA)" />
+
+    <path d="M33 31a22 22 0 1 0 0 44 22 22 0 1 0 0-44z" fill="none" stroke="#05060a" stroke-width="6" />
+    <path d="M97 31a22 22 0 1 0 0 44 22 22 0 1 0 0-44z" fill="none" stroke="#05060a" stroke-width="6" />
+
+    <!-- inner 'CC' strokes to make it resemble letters -->
+    <path d="M18 48c6 0 10-4 10-10s-4-10-10-10" stroke="#05060a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M82 48c6 0 10-4 10-10s-4-10-10-10" stroke="#05060a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+</svg>

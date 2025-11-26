@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CampusConnect — Login / Register</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="dark-bg">
+    <main class="center-stage">
+      <div class="auth-card glass-card tile-3d" id="authCard">
+        <div class="auth-header">
+          <h1 class="logo glow-text">CampusConnect</h1>
+          <p class="muted">Connect • Discover • Belong</p>
+        </div>
+
+        <div class="toggle-row">
+          <button class="toggle-btn active" data-target="login">Login</button>
+          <button class="toggle-btn" data-target="register">Register</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="form-inner">
+            <label class="field">
+              <span>Email</span>
+              <input class="input neon-input" type="email" name="email" required placeholder="you@college.edu" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input class="input neon-input" type="password" name="password" required placeholder="SuperSecret" />
+            </label>
+
+            <div class="extra-row login-only">
+              <label class="remember">
+                <input type="checkbox" /> Remember me
+              </label>
+              <a class="muted link small" href="#">Forgot?</a>
+            </div>
+
+            <button id="submitAuth" class="neon-btn large">Login</button>
+
+            <div class="or-row muted">
+              <span>or continue with</span>
+            </div>
+
+            <div class="socials">
+              <button class="neon-btn ghost">Sign in with Google</button>
+              <button class="neon-btn ghost">Sign in with GitHub</button>
+            </div>
+          </div>
+        </form>
+
+        <p class="small muted">By continuing you agree to our <a class="link glow-text" href="#">Terms</a></p>
+      </div>
+    </main>
+
+    <script type="module" src="firebase-init.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

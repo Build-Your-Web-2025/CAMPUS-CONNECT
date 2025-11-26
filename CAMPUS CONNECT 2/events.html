@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CampusConnect — Events</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="dark-bg">
+    <header class="topbar glass-card sticky small-top">
+      <div class="brand-row">
+        <div class="logo-wrap">
+          <div class="logo-mark neon-glow"><img src="assets/logo-cc-supplied.svg" alt="CampusConnect" /></div>
+          <div class="logo-text glow-text" onclick="goTo('index.html')">CampusConnect</div>
+        </div>
+
+        <div class="search-bar short">
+          <input id="mainSearch" class="input search neon-input" placeholder="Search events" />
+        </div>
+
+        <nav class="nav-actions">
+          <button id="notificationsBtn" class="icon-btn" title="Notifications">
+            <img class="icon-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect rx='6' width='48' height='48' fill='%230b0b0d' /><path d='M24 14c4 0 7 3 7 7v3l4 4H13l4-4v-3c0-4 3-7 7-7z' fill='%2300f3ff' opacity='0.95'/></svg>" alt="notifications"/>
+            <span id="notificationsBadge" class="badge" aria-hidden="true" style="display:none">0</span>
+          </button>
+
+          <button id="messagesBtn" class="icon-btn" title="Messages">
+            <img class="icon-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect rx='6' width='48' height='48' fill='%230b0b0d' /><path d='M10 12h28v14H18l-8 6V12z' fill='%239d00ff' opacity='0.95'/></svg>" alt="messages"/>
+            <span id="messagesBadge" class="badge" aria-hidden="true" style="display:none">0</span>
+          </button>
+
+          <div class="profile-mini" title="Profile" onclick="goTo('profile.html')">
+            <img id="topProfilePic" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><circle cx='18' cy='12' r='8' fill='%239d00ff' /><rect x='6' y='22' width='24' height='8' rx='4' fill='%2300f3ff' /></svg>" alt="avatar" />
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container events-wrap">
+      <section class="events-filter glass-card tile-3d">
+        <div class="filter-left">
+          <h3 class="glow-text">Explore Events</h3>
+          <p class="muted">Find what's happening by department</p>
+        </div>
+
+        <div class="filter-right">
+          <select id="deptFilter" class="input neon-input">
+            <option value="all">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="Mech">Mech</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="event-grid" id="eventsGrid">
+        <article id="event-1" class="glass-card event-card tile-3d" data-event-id="event-1" data-dept="CSE">
+          <div class="date-pill">Nov 30</div>
+          <svg class="event-thumb" role="img" aria-label="Hackathon illustration" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#00f3ff" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#9d00ff" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="url(#g1)" />
+            <g fill="#050505" font-family="Orbitron, sans-serif" font-size="64">
+              <text x="48" y="220">HACK</text>
+            </g>
+          </svg>
+          <h4>Hack the Night</h4>
+          <p class="muted small">Hackathon • Main Lab</p>
+          <div class="event-meta muted small">Time: 6pm — 11pm • Organizer: DevClub • Capacity: 120</div>
+          <div class="event-desc" style="margin-top:8px;color:#e7f9ff;">An all-night hackathon for beginners and experts. Mentors available, prizes for top teams, and lightning talks in the morning.</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <div class="tags">
+              <span class="chip">#hack</span>
+              <span class="chip">#projects</span>
+            </div>
+            <button class="neon-btn small details-btn">Details</button>
+          </div>
+          <div class="card-footer">
+            <span>All students welcome</span>
+            <button class="neon-btn rsvp">RSVP</button>
+          </div>
+        </article>
+
+        <article id="event-2" class="glass-card event-card tile-3d" data-event-id="event-2" data-dept="ECE">
+          <div class="date-pill">Dec 02</div>
+          <svg class="event-thumb" role="img" aria-label="Circuits meetup" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#9d00ff" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#00f3ff" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="url(#g2)" />
+            <g fill="#050505" font-family="Orbitron, sans-serif" font-size="36">
+              <text x="48" y="200">Analog Circuits • Hands-on</text>
+            </g>
+          </svg>
+          <h4>Analog Circuits Meetup</h4>
+          <p class="muted small">Lab B2 • ECE Dept</p>
+          <div class="event-meta muted small">Time: 2pm — 5pm • Organizer: ECE Society • Capacity: 40</div>
+          <div class="event-desc" style="margin-top:8px;color:#e7f9ff;">Hands-on practice with op-amps and filter design. Bring a small breadboard and oscilloscope if you have one.</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <div class="tags">
+              <span class="chip">#electronics</span>
+              <span class="chip">#hands-on</span>
+            </div>
+            <button class="neon-btn small details-btn">Details</button>
+          </div>
+          <div class="card-footer">
+            <span>Seats limited</span>
+            <button class="neon-btn rsvp">RSVP</button>
+          </div>
+        </article>
+
+        <article id="event-3" class="glass-card event-card tile-3d" data-event-id="event-3" data-dept="Mech">
+          <div class="date-pill">Dec 05</div>
+          <svg class="event-thumb" role="img" aria-label="Robotics sprint" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0" x2="1">
+                <stop offset="0" stop-color="#12005e" stop-opacity="0.85" />
+                <stop offset="1" stop-color="#ff8a00" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="url(#g3)" />
+            <g fill="#eafcff" font-family="Orbitron, sans-serif" font-size="48">
+              <text x="48" y="210">ROBO</text>
+            </g>
+          </svg>
+          <h4>Robotics Sprint</h4>
+          <p class="muted small">Workshop • Mech Lab</p>
+          <div class="event-meta muted small">Time: 10am — 4pm • Organizer: Robotics Club • Capacity: 28</div>
+          <div class="event-desc" style="margin-top:8px;color:#e7f9ff;">A day-long robotics build challenge. Teams of 3-4. Tools and parts will be available; bring your laptops for coding microcontrollers.</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <div class="tags">
+              <span class="chip">#robots</span>
+              <span class="chip">#workshop</span>
+            </div>
+            <button class="neon-btn small details-btn">Details</button>
+          </div>
+          <div class="card-footer">
+            <span>Bring a laptop</span>
+            <button class="neon-btn rsvp">RSVP</button>
+          </div>
+        </article>
+
+        <article id="event-4" class="glass-card event-card tile-3d" data-event-id="event-4" data-dept="CSE">
+          <div class="date-pill">Dec 08</div>
+          <svg class="event-thumb" role="img" aria-label="UI/UX jam" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g4" x1="0" x2="1">
+                <stop offset="0" stop-color="#00f3ff" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#ff2dcb" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="url(#g4)" />
+            <g fill="#050505" font-family="Orbitron, sans-serif" font-size="38">
+              <text x="48" y="210">UI/UX JAM</text>
+            </g>
+          </svg>
+          <h4>UI/UX Jam</h4>
+          <p class="muted small">Studio • Design Club</p>
+          <div class="event-meta muted small">Time: 3pm — 6pm • Organizer: Design Club • Capacity: 60</div>
+          <div class="event-desc" style="margin-top:8px;color:#e7f9ff;">Rapid prototyping session — build and critique interfaces in a friendly jam environment. Tools and templates provided.</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <div class="tags">
+              <span class="chip">#design</span>
+              <span class="chip">#uiux</span>
+            </div>
+            <button class="neon-btn small details-btn">Details</button>
+          </div>
+          <div class="card-footer">
+            <span>Open to designers & devs</span>
+            <button class="neon-btn rsvp">RSVP</button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <script type="module" src="firebase-init.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
